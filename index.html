@@ -205,6 +205,18 @@
       background: rgba(5, 18, 36, 0.78);
     }
 
+    /* Destaque para o último jogador a marcar */
+    .name-chip.is-last-scorer {
+      border-color: rgba(52, 211, 153, 0.85);
+      background: rgba(6, 78, 59, 0.55);
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .name-chip.is-last-scorer .name-input {
+      color: #34d399;
+      text-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
+    }
+
     .side-dot {
       width: 10px;
       height: 10px;
@@ -1272,6 +1284,7 @@
         scores: [0, 0],
         names: ["Jogador 1", "Jogador 2"],
         history: [],
+        lastScorer: null,
         soundOn: true,
         miniVisible: true,
         timerMode: "stopwatch", // "stopwatch" | "timer"
@@ -1631,6 +1644,10 @@
 
         el.lead1.classList.toggle("visible", state.scores[0] > state.scores[1]);
         el.lead2.classList.toggle("visible", state.scores[1] > state.scores[0]);
+
+        const lastIdx = state.history.length > 0 ? state.history[state.history.length - 1] : null;
+        el.name1.closest(".name-chip").classList.toggle("is-last-scorer", lastIdx === 0);
+        el.name2.closest(".name-chip").classList.toggle("is-last-scorer", lastIdx === 1);
 
         el.livePill.classList.toggle("is-hidden", !state.miniVisible);
         el.toggleMiniBtn.classList.toggle("is-active", state.miniVisible);
