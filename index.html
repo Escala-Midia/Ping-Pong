@@ -695,9 +695,10 @@
     .modal-btn--confirm { background: #dc2626; border-color: #f87171; color: #ffffff; }
     .modal-btn--confirm:hover { background: #ef4444; }
     .modal-btn--primary {
-      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-      border-color: #7dd3fc;
+      background: linear-gradient(180deg, #4cc9fb 0%, #0284c7 100%);
+      border-color: #bae6fd;
       color: #041322;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
     .modal-btn--primary:hover { filter: brightness(1.06); }
 
@@ -1030,6 +1031,547 @@
       color: #38bdf8;
       margin: 0 2px;
     }
+
+    /* Meta de Sets e Status do Ponto */
+    .player-meta-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sets-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(5, 18, 36, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .sets-pill strong {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .half--p1 .sets-pill strong { color: #bae6fd; }
+    .half--p2 .sets-pill strong { color: #fef08a; }
+
+    .status-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .status-pill.is-deuce {
+      display: inline-flex;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fef08a;
+    }
+
+    .status-pill.is-set-point {
+      display: inline-flex;
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      color: #bae6fd;
+    }
+
+    .status-pill.is-match-point {
+      display: inline-flex;
+      background: rgba(52, 211, 153, 0.24);
+      border: 1px solid rgba(52, 211, 153, 0.72);
+      color: #a7f3d0;
+    }
+
+    .live-mode-row {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(186, 230, 253, 0.92);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Modal largo e scrollável (Regras, Configuração, Vencedor) */
+    .modal-card--wide {
+      max-width: 460px;
+      max-height: 86dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 20px 18px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.14), transparent 58%),
+        linear-gradient(180deg, rgba(16, 40, 74, 0.96) 0%, rgba(8, 22, 44, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.65),
+        0 8px 20px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .modal-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-header-row .modal-title {
+      margin: 0;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-header-row .modal-title svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-p1);
+      flex-shrink: 0;
+    }
+
+    .modal-close-icon {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close-icon:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .modal-close-icon svg { width: 16px; height: 16px; }
+
+    /* Seletor de Modo de Jogo */
+    .mode-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-card {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--font-ui);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 120ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .mode-card:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .mode-card:active { transform: scale(0.97); }
+
+    .mode-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.025) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 18px rgba(0, 0, 0, 0.24);
+    }
+
+    .mode-card::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.26);
+      background: transparent;
+      transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mode-card.active {
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.26) 0%, rgba(2, 132, 199, 0.12) 100%);
+      border-color: rgba(125, 211, 252, 0.9);
+      box-shadow:
+        0 0 0 1px rgba(56, 189, 248, 0.38),
+        0 12px 26px rgba(2, 132, 199, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .mode-card.active::after {
+      border-color: #7dd3fc;
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+    }
+
+    .mode-card--17.active {
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.24) 0%, rgba(217, 119, 6, 0.12) 100%);
+      border-color: rgba(253, 224, 71, 0.88);
+      box-shadow:
+        0 0 0 1px rgba(251, 191, 36, 0.35),
+        0 12px 26px rgba(217, 119, 6, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .mode-card--17.active::after {
+      border-color: #fde047;
+      background: #fbbf24;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
+    }
+
+    .mode-card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.24) 0%, rgba(2, 132, 199, 0.12) 100%);
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #bae6fd;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .mode-card--17 .mode-card-icon {
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.24) 0%, rgba(217, 119, 6, 0.12) 100%);
+      border-color: rgba(253, 224, 71, 0.45);
+      color: #fef08a;
+    }
+
+    .mode-badge-17 {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .mode-card-icon svg { width: 17px; height: 17px; }
+
+    .mode-card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .mode-card-desc {
+      font-size: 0.74rem;
+      line-height: 1.32;
+      color: var(--ink-muted);
+    }
+
+    .setup-subpanel {
+      background: rgba(4, 15, 31, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 15px;
+      text-align: left;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+
+    .setup-sublabel {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+
+    .bestof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .bestof-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 11px;
+      padding: 9px 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .bestof-btn strong { font-size: 0.84rem; font-weight: 800; }
+    .bestof-btn span { font-size: 0.68rem; color: var(--ink-muted); }
+
+    .bestof-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .bestof-btn.active {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.28) 0%, rgba(2, 132, 199, 0.16) 100%);
+      border-color: rgba(125, 211, 252, 0.9);
+      color: #e0f2fe;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .free-info-text {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .free-info-text strong { color: #fef08a; }
+
+    .text-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #7dd3fc;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 8px;
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .text-link-btn:hover { color: #bae6fd; text-decoration: underline; }
+    .text-link-btn svg { width: 15px; height: 15px; }
+
+    /* Conteúdo scrollável de Regras */
+    .rules-scroll {
+      overflow-y: auto;
+      text-align: left;
+      padding-right: 4px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .rules-section {
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .rules-section h3 {
+      margin: 0 0 7px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .rules-section h3 svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .rules-section p {
+      margin: 0 0 8px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .rules-section p:last-child { margin-bottom: 0; }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.81rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .rules-list strong { color: #ffffff; }
+
+    .example-card {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(5, 18, 36, 0.6);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .example-card .ex-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-muted);
+    }
+
+    .example-card .ex-win {
+      margin-top: 4px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #6ee7b7;
+      font-weight: 800;
+    }
+
+    /* Vencedor do Set / Partida */
+    .winner-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .winner-trophy {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.28) 0%, rgba(217, 119, 6, 0.16) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.72);
+      color: #fde047;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.25);
+    }
+
+    .winner-trophy svg { width: 26px; height: 26px; }
+
+    .winner-subtitle {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde047;
+    }
+
+    .winner-name {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .winner-scoreline {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #bae6fd;
+      letter-spacing: 0.04em;
+    }
+
+    .set-history-wrap {
+      overflow-y: auto;
+      max-height: 200px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: rgba(5, 18, 36, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .set-history-row {
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      padding: 5px 6px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .set-history-num {
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .set-history-score {
+      color: #ffffff;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .set-history-win {
+      color: #6ee7b7;
+      font-weight: 700;
+      font-size: 0.74rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 110px;
+    }
+
+    .modal-actions--triple {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-btn--secondary {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.42);
+      color: #bae6fd;
+    }
+
+    .modal-btn--full { width: 100%; }
+
+    @media (max-width: 390px) {
+      .controls-bar { gap: 4px; padding: 5px 6px; }
+      .ctrl-btn { min-width: 36px; height: 36px; padding: 0 8px; }
+      .mode-cards { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1041,6 +1583,7 @@
       <span class="live-dash">-</span>
       <span class="live-num live-num--p2" id="liveScore2">0</span>
     </div>
+    <div class="live-mode-row" id="liveModeText">MD3 · Set 1</div>
     <div class="live-timer-row" id="liveTimerBtn" role="button" tabindex="0" title="Toque para iniciar/pausar. Toque na engrenagem para configurar">
       <span class="live-timer-mode" id="liveTimerMode">CRON</span>
       <span id="liveTimerText">00:00</span>
@@ -1078,6 +1621,10 @@
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
             </svg>
+          </div>
+          <div class="player-meta-row">
+            <div class="sets-pill" aria-label="Sets vencidos Jogador 1"><span>Sets</span><strong id="sets1">0</strong></div>
+            <div class="status-pill" id="status1"></div>
           </div>
           <div class="score-value" id="score1" aria-live="polite">0</div>
           <div class="tap-hint" aria-hidden="true">
@@ -1136,6 +1683,16 @@
           <span class="ctrl-label" id="soundLabel">Som</span>
         </button>
 
+        <button type="button" class="ctrl-btn" id="rulesBtn" aria-label="Regras e pontuação" title="Regras e sistema de pontuação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            <line x1="9" y1="7" x2="16" y2="7" />
+            <line x1="9" y1="11" x2="14" y2="11" />
+          </svg>
+          <span class="ctrl-label">Regras</span>
+        </button>
+
         <button type="button" class="ctrl-btn ctrl-btn--danger" id="resetBtn" aria-label="Zerar placar" title="Zerar placar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
@@ -1168,6 +1725,10 @@
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
             </svg>
+          </div>
+          <div class="player-meta-row">
+            <div class="sets-pill" aria-label="Sets vencidos Jogador 2"><span>Sets</span><strong id="sets2">0</strong></div>
+            <div class="status-pill" id="status2"></div>
           </div>
           <div class="score-value" id="score2" aria-live="polite">0</div>
           <div class="tap-hint" aria-hidden="true">
@@ -1267,12 +1828,234 @@
   <!-- Modal confirmação zerar -->
   <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
     <div class="modal-card">
-      <h2 class="modal-title" id="resetModalTitle">Zerar placar?</h2>
-      <p class="modal-text">Os pontos voltarão para 0 a 0. Os nomes dos jogadores serão mantidos.</p>
-      <div class="modal-actions">
-        <button type="button" class="modal-btn" id="cancelResetBtn">Cancelar</button>
-        <button type="button" class="modal-btn modal-btn--confirm" id="confirmResetBtn">Zerar</button>
+      <h2 class="modal-title" id="resetModalTitle">Zerar partida?</h2>
+      <p class="modal-text">Os pontos e os sets voltarão para 0 a 0. Os nomes dos jogadores serão mantidos.</p>
+      <div class="modal-actions--triple">
+        <button type="button" class="modal-btn modal-btn--confirm modal-btn--full" id="confirmResetBtn">Zerar placar e sets</button>
+        <button type="button" class="modal-btn modal-btn--secondary modal-btn--full" id="switchModeFromResetBtn">Trocar modo de jogo</button>
+        <button type="button" class="modal-btn modal-btn--full" id="cancelResetBtn">Cancelar</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal iniciar partida / escolher modo de jogo -->
+  <div class="modal-backdrop" id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupModalTitle">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header-row">
+        <h2 class="modal-title" id="setupModalTitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span>Modo de jogo</span>
+        </h2>
+        <button type="button" class="modal-close-icon" id="closeSetupBtn" aria-label="Fechar" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="modal-text" style="text-align:left;margin-bottom:12px;">Escolha como deseja disputar esta partida:</p>
+
+      <div class="mode-cards">
+        <button type="button" class="mode-card active" id="pickModeSets" data-mode="sets">
+          <span class="mode-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+          </span>
+          <span class="mode-card-title">Sets</span>
+          <span class="mode-card-desc">Melhor de 3, 5 ou 7 sets.</span>
+        </button>
+
+        <button type="button" class="mode-card mode-card--17" id="pickModeFree" data-mode="free">
+          <span class="mode-card-icon" aria-hidden="true">
+            <span class="mode-badge-17">1</span>
+          </span>
+          <span class="mode-card-title">1 Set</span>
+          <span class="mode-card-desc">Até completar 11 sets.</span>
+        </button>
+      </div>
+
+      <div class="setup-subpanel" id="setsConfigPanel">
+        <p class="setup-sublabel">Formato da partida</p>
+        <div class="bestof-grid">
+          <button type="button" class="bestof-btn active" data-bestof="3">
+            <strong>Melhor de 3</strong>
+            <span>Vence com 2</span>
+          </button>
+          <button type="button" class="bestof-btn" data-bestof="5">
+            <strong>Melhor de 5</strong>
+            <span>Vence com 3</span>
+          </button>
+          <button type="button" class="bestof-btn" data-bestof="7">
+            <strong>Melhor de 7</strong>
+            <span>Vence com 4</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setup-subpanel" id="freeConfigPanel" style="display:none;">
+        <p class="setup-sublabel" style="color:#fde047;">Modo 1 Set</p>
+        <p class="free-info-text">Cada set vai até 11 pontos (mínimo 2 de vantagem). A partida disputa até <strong>11 sets completos</strong> — ao finalizar o 11º set, encerra automaticamente e mostra o vencedor.</p>
+      </div>
+
+      <button type="button" class="modal-btn modal-btn--primary modal-btn--full" id="startMatchBtn">Iniciar Partida</button>
+
+      <button type="button" class="text-link-btn" id="openRulesFromSetupBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <span>Ver regras e sistema de pontuação</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Regras e Sistema de Pontuação -->
+  <div class="modal-backdrop" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header-row">
+        <h2 class="modal-title" id="rulesModalTitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Sistema de pontuação</span>
+        </h2>
+        <button type="button" class="modal-close-icon" id="closeRulesTopBtn" aria-label="Fechar regras">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="rules-scroll">
+        <section class="rules-section">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>Pontuação e placar</span>
+          </h3>
+          <p>Cada jogada vale um ponto, independentemente de quem realizou o saque.</p>
+          <p>O jogador conquista um ponto quando o adversário:</p>
+          <ul class="rules-list">
+            <li>Não consegue devolver a bola corretamente.</li>
+            <li>Deixa a bola cair na mesa mais de uma vez.</li>
+            <li>Rebater a bola para fora da mesa.</li>
+            <li>Não realiza um saque válido.</li>
+            <li>Toca na rede ou movimenta a mesa durante a disputa do ponto.</li>
+          </ul>
+        </section>
+
+        <section class="rules-section">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <line x1="12" y1="4" x2="12" y2="20" />
+            </svg>
+            <span>Como funciona o placar</span>
+          </h3>
+          <ul class="rules-list">
+            <li>Cada set é disputado até <strong>11 pontos</strong>.</li>
+            <li>Para vencer o set, é necessário ter pelo menos <strong>2 pontos de vantagem</strong>.</li>
+            <li>Se o placar chegar a <strong>10 × 10</strong>, a disputa continua até um jogador abrir dois pontos de diferença.</li>
+            <li>O placar é atualizado a cada ponto conquistado.</li>
+          </ul>
+          <div class="example-card" aria-label="Exemplo de resultado de um set">
+            <div class="ex-row"><span>Jogador A</span><strong>11 pontos</strong></div>
+            <div class="ex-row"><span>Jogador B</span><strong>7 pontos</strong></div>
+            <div class="ex-win">Vencedor do set: Jogador A</div>
+          </div>
+        </section>
+
+        <section class="rules-section">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15 15" />
+            </svg>
+            <span>Duração da partida</span>
+          </h3>
+          <p>O tênis de mesa não possui um tempo fixo de duração. O jogo termina de acordo com a quantidade de sets disputados e a velocidade das jogadas.</p>
+          <p><strong>Formatos utilizados:</strong></p>
+          <ul class="rules-list">
+            <li><strong>Melhor de 3 sets:</strong> vence quem ganhar 2 sets.</li>
+            <li><strong>Melhor de 5 sets:</strong> vence quem ganhar 3 sets.</li>
+            <li><strong>Melhor de 7 sets:</strong> vence quem ganhar 4 sets.</li>
+            <li><strong>Modo 1 Set:</strong> disputa até completar 11 sets — ao encerrar o 11º set, a partida termina e exibe o vencedor.</li>
+          </ul>
+          <p style="margin-top:8px;">Cada set termina quando um jogador alcança 11 pontos, mantendo uma vantagem mínima de dois pontos.</p>
+        </section>
+      </div>
+
+      <button type="button" class="modal-btn modal-btn--primary modal-btn--full" id="closeRulesBtn">Entendi</button>
+    </div>
+  </div>
+
+  <!-- Modal Vencedor do Set -->
+  <div class="modal-backdrop" id="setWinnerModal" role="dialog" aria-modal="true" aria-labelledby="setWinnerTitle">
+    <div class="modal-card">
+      <div class="winner-hero">
+        <span class="winner-trophy" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+            <path d="M4 22h16" />
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+          </svg>
+        </span>
+        <span class="winner-subtitle" id="setWinnerSubtitle">Set 1 encerrado</span>
+        <h2 class="winner-name" id="setWinnerTitle">Jogador 1</h2>
+        <div class="winner-scoreline" id="setWinnerScore">11 × 7</div>
+        <p class="modal-text" id="setWinnerOverall" style="margin:0;">Sets: 1 × 0</p>
+      </div>
+      <div class="modal-actions--triple">
+        <button type="button" class="modal-btn modal-btn--primary modal-btn--full" id="nextSetBtn">Próximo Set</button>
+        <button type="button" class="modal-btn modal-btn--secondary modal-btn--full" id="nextSetSwapBtn">Trocar lados e continuar</button>
+        <button type="button" class="modal-btn modal-btn--full" id="undoSetPointBtn">Desfazer último ponto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Vencedor da Partida -->
+  <div class="modal-backdrop" id="matchWinnerModal" role="dialog" aria-modal="true" aria-labelledby="matchWinnerTitle">
+    <div class="modal-card modal-card--wide">
+      <div class="winner-hero">
+        <span class="winner-trophy" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+            <path d="M4 22h16" />
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+          </svg>
+        </span>
+        <span class="winner-subtitle" id="matchWinnerSubtitle">Campeão da partida</span>
+        <h2 class="winner-name" id="matchWinnerTitle">Jogador 1</h2>
+        <div class="winner-scoreline" id="matchWinnerSets">2 × 0</div>
+        <p class="modal-text" id="matchWinnerMeta" style="margin:0;">Melhor de 3 sets</p>
+      </div>
+
+      <div class="set-history-wrap" id="matchHistoryList" aria-label="Resumo dos sets disputados"></div>
+
+      <div class="modal-actions" style="margin-bottom:8px;">
+        <button type="button" class="modal-btn modal-btn--primary" id="rematchBtn">Revanche</button>
+        <button type="button" class="modal-btn modal-btn--secondary" id="newModeBtn">Trocar modo</button>
+      </div>
+      <button type="button" class="modal-btn modal-btn--full" id="undoMatchPointBtn">Desfazer último ponto</button>
     </div>
   </div>
 
@@ -1282,8 +2065,10 @@
 
       const state = {
         scores: [0, 0],
+        sets: [0, 0],
         names: ["Jogador 1", "Jogador 2"],
         history: [],
+        setHistory: [],
         lastScorer: null,
         soundOn: true,
         miniVisible: true,
@@ -1291,7 +2076,12 @@
         timerRunning: false,
         stopwatchSec: 0,
         timerSetSec: 120,
-        timerLeftSec: 120
+        timerLeftSec: 120,
+        gameMode: "sets", // "sets" | "free"
+        bestOf: 3,        // 3 | 5 | 7
+        matchStarted: false,
+        matchFinished: false,
+        pendingSetEnd: null
       };
 
       const el = {
@@ -1312,10 +2102,45 @@
         soundIconOn: document.getElementById("soundIconOn"),
         soundIconOff: document.getElementById("soundIconOff"),
         soundLabel: document.getElementById("soundLabel"),
+        rulesBtn: document.getElementById("rulesBtn"),
         resetBtn: document.getElementById("resetBtn"),
         resetModal: document.getElementById("resetModal"),
         cancelResetBtn: document.getElementById("cancelResetBtn"),
         confirmResetBtn: document.getElementById("confirmResetBtn"),
+        switchModeFromResetBtn: document.getElementById("switchModeFromResetBtn"),
+        sets1: document.getElementById("sets1"),
+        sets2: document.getElementById("sets2"),
+        status1: document.getElementById("status1"),
+        status2: document.getElementById("status2"),
+        liveModeText: document.getElementById("liveModeText"),
+        setupModal: document.getElementById("setupModal"),
+        closeSetupBtn: document.getElementById("closeSetupBtn"),
+        pickModeSets: document.getElementById("pickModeSets"),
+        pickModeFree: document.getElementById("pickModeFree"),
+        setsConfigPanel: document.getElementById("setsConfigPanel"),
+        freeConfigPanel: document.getElementById("freeConfigPanel"),
+        startMatchBtn: document.getElementById("startMatchBtn"),
+        openRulesFromSetupBtn: document.getElementById("openRulesFromSetupBtn"),
+        rulesModal: document.getElementById("rulesModal"),
+        closeRulesTopBtn: document.getElementById("closeRulesTopBtn"),
+        closeRulesBtn: document.getElementById("closeRulesBtn"),
+        setWinnerModal: document.getElementById("setWinnerModal"),
+        setWinnerSubtitle: document.getElementById("setWinnerSubtitle"),
+        setWinnerTitle: document.getElementById("setWinnerTitle"),
+        setWinnerScore: document.getElementById("setWinnerScore"),
+        setWinnerOverall: document.getElementById("setWinnerOverall"),
+        nextSetBtn: document.getElementById("nextSetBtn"),
+        nextSetSwapBtn: document.getElementById("nextSetSwapBtn"),
+        undoSetPointBtn: document.getElementById("undoSetPointBtn"),
+        matchWinnerModal: document.getElementById("matchWinnerModal"),
+        matchWinnerSubtitle: document.getElementById("matchWinnerSubtitle"),
+        matchWinnerTitle: document.getElementById("matchWinnerTitle"),
+        matchWinnerSets: document.getElementById("matchWinnerSets"),
+        matchWinnerMeta: document.getElementById("matchWinnerMeta"),
+        matchHistoryList: document.getElementById("matchHistoryList"),
+        rematchBtn: document.getElementById("rematchBtn"),
+        newModeBtn: document.getElementById("newModeBtn"),
+        undoMatchPointBtn: document.getElementById("undoMatchPointBtn"),
         toast: document.getElementById("toast"),
         // Mini placar flutuante + cronômetro/timer
         livePill: document.getElementById("livePill"),
@@ -1369,6 +2194,29 @@
             state.timerSetSec = Math.floor(parsed.timerSetSec);
             state.timerLeftSec = state.timerSetSec;
           }
+          if (Array.isArray(parsed.sets) && parsed.sets.length === 2) {
+            state.sets = [
+              Math.max(0, Number(parsed.sets[0]) || 0),
+              Math.max(0, Number(parsed.sets[1]) || 0)
+            ];
+          }
+          if (Array.isArray(parsed.setHistory)) {
+            state.setHistory = parsed.setHistory.filter(
+              (item) => item && Array.isArray(item.scores) && item.scores.length === 2
+            );
+          }
+          if (parsed.gameMode === "sets" || parsed.gameMode === "free") {
+            state.gameMode = parsed.gameMode;
+          }
+          if (parsed.bestOf === 3 || parsed.bestOf === 5 || parsed.bestOf === 7) {
+            state.bestOf = parsed.bestOf;
+          }
+          if (typeof parsed.matchStarted === "boolean") {
+            state.matchStarted = parsed.matchStarted;
+          }
+          if (typeof parsed.matchFinished === "boolean") {
+            state.matchFinished = parsed.matchFinished;
+          }
         } catch (err) {}
       }
 
@@ -1378,11 +2226,17 @@
             STORAGE_KEY,
             JSON.stringify({
               scores: state.scores,
+              sets: state.sets,
               names: state.names,
+              setHistory: state.setHistory,
               soundOn: state.soundOn,
               miniVisible: state.miniVisible,
               timerMode: state.timerMode,
-              timerSetSec: state.timerSetSec
+              timerSetSec: state.timerSetSec,
+              gameMode: state.gameMode,
+              bestOf: state.bestOf,
+              matchStarted: state.matchStarted,
+              matchFinished: state.matchFinished
             })
           );
         } catch (err) {}
@@ -1468,6 +2322,40 @@
               gain.connect(ctx.destination);
               osc.start(now + delay);
               osc.stop(now + delay + 0.17);
+            });
+            return;
+          }
+
+          if (type === "setWin") {
+            [523.25, 659.25, 783.99].forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, now + i * 0.08);
+              gain.gain.setValueAtTime(0.001, now + i * 0.08);
+              gain.gain.exponentialRampToValueAtTime(0.22, now + i * 0.08 + 0.015);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + i * 0.08);
+              osc.stop(now + i * 0.08 + 0.26);
+            });
+            return;
+          }
+
+          if (type === "matchWin") {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, now + i * 0.1);
+              gain.gain.setValueAtTime(0.001, now + i * 0.1);
+              gain.gain.exponentialRampToValueAtTime(0.24, now + i * 0.1 + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.36);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + i * 0.1);
+              osc.stop(now + i * 0.1 + 0.38);
             });
             return;
           }
@@ -1626,11 +2514,225 @@
         renderTimer();
       }
 
+      let draftMode = "sets";
+      let draftBestOf = 3;
+
+      function getSetsToWin() {
+        return Math.ceil(state.bestOf / 2);
+      }
+
+      function getModeLabel() {
+        if (state.gameMode === "free") {
+          return "1 Set (até 11 sets)";
+        }
+        return "Melhor de " + state.bestOf + " sets";
+      }
+
+      function getCompactModeLabel() {
+        const done = state.sets[0] + state.sets[1];
+        if (state.gameMode === "free") {
+          const current = Math.min(11, done + 1);
+          return state.matchFinished ? "1 SET · FIM" : "1 SET · " + current + "/11";
+        }
+        return state.matchFinished
+          ? "MD" + state.bestOf + " · FIM"
+          : "MD" + state.bestOf + " · SET " + (done + 1);
+      }
+
+      function isSetWon(a, b) {
+        return a >= 11 && (a - b) >= 2;
+      }
+
+      function isMatchOver() {
+        if (state.gameMode === "free") {
+          return (state.sets[0] + state.sets[1]) >= 11;
+        }
+        const target = getSetsToWin();
+        return state.sets[0] >= target || state.sets[1] >= target;
+      }
+
+      function getMatchWinnerIdx() {
+        return state.sets[0] > state.sets[1] ? 0 : 1;
+      }
+
+      function isPointStatus(idx) {
+        const me = state.scores[idx];
+        const opp = state.scores[idx === 0 ? 1 : 0];
+        if (me >= 10 && me === opp) return { cls: "is-deuce", text: "Vai a 2" };
+        if (me >= 10 && (me - opp) >= 1) {
+          const wouldWinMatch =
+            state.gameMode === "free"
+              ? (state.sets[0] + state.sets[1] + 1) >= 11
+              : (state.sets[idx] + 1) >= getSetsToWin();
+          if (wouldWinMatch) return { cls: "is-match-point", text: "Match Point" };
+          return { cls: "is-set-point", text: "Set Point" };
+        }
+        return null;
+      }
+
+      function applyStatusPill(pillEl, info) {
+        pillEl.classList.remove("is-deuce", "is-set-point", "is-match-point");
+        if (!info) {
+          pillEl.textContent = "";
+          return;
+        }
+        pillEl.classList.add(info.cls);
+        pillEl.textContent = info.text;
+      }
+
+      function renderSetHistory(container) {
+        container.innerHTML = "";
+        if (!state.setHistory.length) return;
+        state.setHistory.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "set-history-row";
+          const winnerName = state.names[item.winnerIdx] || (item.winnerIdx === 0 ? "Jogador 1" : "Jogador 2");
+          row.innerHTML =
+            '<span class="set-history-num">Set ' + item.num + "</span>" +
+            '<span class="set-history-score">' + item.scores[0] + " × " + item.scores[1] + "</span>" +
+            '<span class="set-history-win"></span>';
+          row.querySelector(".set-history-win").textContent = winnerName;
+          container.appendChild(row);
+        });
+      }
+
+      function updateSetupUI() {
+        el.pickModeSets.classList.toggle("active", draftMode === "sets");
+        el.pickModeFree.classList.toggle("active", draftMode === "free");
+        el.setsConfigPanel.style.display = draftMode === "sets" ? "block" : "none";
+        el.freeConfigPanel.style.display = draftMode === "free" ? "block" : "none";
+        document.querySelectorAll(".bestof-btn[data-bestof]").forEach((btn) => {
+          const val = Number(btn.getAttribute("data-bestof"));
+          btn.classList.toggle("active", val === draftBestOf);
+        });
+      }
+
+      function openSetupModal(allowCancel) {
+        draftMode = state.gameMode;
+        draftBestOf = state.bestOf;
+        updateSetupUI();
+        el.closeSetupBtn.style.display = allowCancel ? "inline-flex" : "none";
+        el.setupModal.classList.add("open");
+      }
+
+      function closeSetupModal() {
+        el.setupModal.classList.remove("open");
+      }
+
+      function startMatchFromSetup() {
+        state.gameMode = draftMode;
+        state.bestOf = draftBestOf;
+        state.scores = [0, 0];
+        state.sets = [0, 0];
+        state.history = [];
+        state.setHistory = [];
+        state.pendingSetEnd = null;
+        state.matchStarted = true;
+        state.matchFinished = false;
+        closeSetupModal();
+        el.setWinnerModal.classList.remove("open");
+        el.matchWinnerModal.classList.remove("open");
+        render();
+        playPing("timerTap");
+        showToast(getModeLabel() + " iniciado");
+        saveState();
+      }
+
+      function openRulesModal() {
+        el.rulesModal.classList.add("open");
+      }
+
+      function closeRulesModal() {
+        el.rulesModal.classList.remove("open");
+      }
+
+      function openMatchWinnerModal() {
+        const winnerIdx = getMatchWinnerIdx();
+        const winnerName = state.names[winnerIdx] || (winnerIdx === 0 ? "Jogador 1" : "Jogador 2");
+        el.matchWinnerSubtitle.textContent =
+          state.gameMode === "free" ? "11 sets concluídos" : "Campeão da partida";
+        el.matchWinnerTitle.textContent = winnerName;
+        el.matchWinnerSets.textContent = state.sets[0] + " × " + state.sets[1];
+        el.matchWinnerMeta.textContent = getModeLabel();
+        renderSetHistory(el.matchHistoryList);
+        el.matchWinnerModal.classList.add("open");
+      }
+
+      function finishSet(winnerIdx) {
+        const setNum = state.setHistory.length + 1;
+        const finalScores = [state.scores[0], state.scores[1]];
+        state.sets[winnerIdx] += 1;
+        state.setHistory.push({ num: setNum, scores: finalScores, winnerIdx: winnerIdx });
+        state.pendingSetEnd = { winnerIdx: winnerIdx, scores: finalScores, setNum: setNum };
+
+        if (isMatchOver()) {
+          state.matchFinished = true;
+          render();
+          playPing("matchWin");
+          vibrate([80, 50, 80, 50, 140]);
+          openMatchWinnerModal();
+          saveState();
+          return;
+        }
+
+        const winnerName = state.names[winnerIdx] || (winnerIdx === 0 ? "Jogador 1" : "Jogador 2");
+        el.setWinnerSubtitle.textContent = "Set " + setNum + " encerrado";
+        el.setWinnerTitle.textContent = winnerName;
+        el.setWinnerScore.textContent = finalScores[0] + " × " + finalScores[1];
+        el.setWinnerOverall.textContent =
+          state.gameMode === "free"
+            ? "Sets: " + state.sets[0] + " × " + state.sets[1] + "  (" + (state.sets[0] + state.sets[1]) + "/11)"
+            : "Sets: " + state.sets[0] + " × " + state.sets[1] + "  (" + getModeLabel() + ")";
+        render();
+        playPing("setWin");
+        vibrate([60, 40, 90]);
+        el.setWinnerModal.classList.add("open");
+        saveState();
+      }
+
+      function advanceNextSet(doSwap) {
+        state.pendingSetEnd = null;
+        state.scores = [0, 0];
+        state.history = [];
+        el.setWinnerModal.classList.remove("open");
+        if (doSwap) {
+          swapSides();
+          return;
+        }
+        render();
+        playPing("timerTap");
+        showToast("Set " + (state.setHistory.length + 1) + " iniciado");
+        saveState();
+      }
+
+      function undoCompletedSetPoint() {
+        if (state.setHistory.length === 0) return;
+        const lastSet = state.setHistory.pop();
+        if (state.sets[lastSet.winnerIdx] > 0) {
+          state.sets[lastSet.winnerIdx] -= 1;
+        }
+        state.scores = [lastSet.scores[0], lastSet.scores[1]];
+        if (state.scores[lastSet.winnerIdx] > 0) {
+          state.scores[lastSet.winnerIdx] -= 1;
+        }
+        state.pendingSetEnd = null;
+        state.matchFinished = false;
+        el.setWinnerModal.classList.remove("open");
+        el.matchWinnerModal.classList.remove("open");
+        render();
+        playPing("undo");
+        showToast("Último ponto desfeito");
+        saveState();
+      }
+
       function render() {
         el.score1.textContent = String(state.scores[0]);
         el.score2.textContent = String(state.scores[1]);
         el.liveScore1.textContent = String(state.scores[0]);
         el.liveScore2.textContent = String(state.scores[1]);
+        el.sets1.textContent = String(state.sets[0]);
+        el.sets2.textContent = String(state.sets[1]);
+        el.liveModeText.textContent = getCompactModeLabel();
 
         if (document.activeElement !== el.name1) el.name1.value = state.names[0];
         if (document.activeElement !== el.name2) el.name2.value = state.names[1];
@@ -1638,12 +2740,15 @@
         el.side1.setAttribute("aria-label", "Marcar ponto para " + (state.names[0] || "Jogador 1"));
         el.side2.setAttribute("aria-label", "Marcar ponto para " + (state.names[1] || "Jogador 2"));
 
-        el.minus1.disabled = state.scores[0] <= 0;
-        el.minus2.disabled = state.scores[1] <= 0;
-        el.undoBtn.disabled = state.history.length === 0;
+        el.minus1.disabled = state.scores[0] <= 0 || state.matchFinished || Boolean(state.pendingSetEnd);
+        el.minus2.disabled = state.scores[1] <= 0 || state.matchFinished || Boolean(state.pendingSetEnd);
+        el.undoBtn.disabled = state.history.length === 0 && state.setHistory.length === 0;
 
         el.lead1.classList.toggle("visible", state.scores[0] > state.scores[1]);
         el.lead2.classList.toggle("visible", state.scores[1] > state.scores[0]);
+
+        applyStatusPill(el.status1, isPointStatus(0));
+        applyStatusPill(el.status2, isPointStatus(1));
 
         const lastIdx = state.history.length > 0 ? state.history[state.history.length - 1] : null;
         el.name1.closest(".name-chip").classList.toggle("is-last-scorer", lastIdx === 0);
@@ -1663,6 +2768,16 @@
       }
 
       function addPoint(idx, clientX, clientY) {
+        if (!state.matchStarted) {
+          openSetupModal(false);
+          return;
+        }
+        if (state.matchFinished) {
+          openMatchWinnerModal();
+          return;
+        }
+        if (state.pendingSetEnd) return;
+
         state.history.push(idx);
         if (state.history.length > 200) state.history.shift();
         state.scores[idx] += 1;
@@ -1675,13 +2790,21 @@
         spawnFeedback(sideEl, idx, clientX, clientY);
         triggerScorePop(scoreEl, sideEl);
         bumpMini(miniEl);
+
+        const me = state.scores[idx];
+        const opp = state.scores[idx === 0 ? 1 : 0];
+        if (isSetWon(me, opp)) {
+          finishSet(idx);
+          return;
+        }
+
         playPing(idx === 0 ? "score1" : "score2");
         vibrate(idx === 0 ? 14 : [12, 30, 12]);
         saveState();
       }
 
       function removePoint(idx) {
-        if (state.scores[idx] <= 0) return;
+        if (state.scores[idx] <= 0 || state.matchFinished || state.pendingSetEnd) return;
         state.scores[idx] -= 1;
         for (let i = state.history.length - 1; i >= 0; i--) {
           if (state.history[i] === idx) {
@@ -1696,7 +2819,16 @@
       }
 
       function undoLastPoint() {
-        if (state.history.length === 0) return;
+        if (state.pendingSetEnd || state.matchFinished) {
+          undoCompletedSetPoint();
+          return;
+        }
+        if (state.history.length === 0) {
+          if (state.setHistory.length > 0 && state.scores[0] === 0 && state.scores[1] === 0) {
+            undoCompletedSetPoint();
+          }
+          return;
+        }
         const lastIdx = state.history.pop();
         if (state.scores[lastIdx] > 0) state.scores[lastIdx] -= 1;
         render();
@@ -1707,8 +2839,14 @@
 
       function swapSides() {
         state.scores = [state.scores[1], state.scores[0]];
+        state.sets = [state.sets[1], state.sets[0]];
         state.names = [state.names[1], state.names[0]];
         state.history = state.history.map((i) => (i === 0 ? 1 : 0));
+        state.setHistory = state.setHistory.map((item) => ({
+          num: item.num,
+          scores: [item.scores[1], item.scores[0]],
+          winnerIdx: item.winnerIdx === 0 ? 1 : 0
+        }));
         render();
         playPing("reset");
         showToast("Lados trocados");
@@ -1716,10 +2854,6 @@
       }
 
       function openResetModal() {
-        if (state.scores[0] === 0 && state.scores[1] === 0) {
-          showToast("O placar já está zerado");
-          return;
-        }
         el.resetModal.classList.add("open");
       }
 
@@ -1727,11 +2861,17 @@
 
       function confirmReset() {
         state.scores = [0, 0];
+        state.sets = [0, 0];
         state.history = [];
+        state.setHistory = [];
+        state.pendingSetEnd = null;
+        state.matchFinished = false;
         closeResetModal();
+        el.setWinnerModal.classList.remove("open");
+        el.matchWinnerModal.classList.remove("open");
         render();
         playPing("reset");
-        showToast("Placar zerado");
+        showToast("Partida zerada");
         saveState();
       }
 
@@ -1833,12 +2973,59 @@
         saveState();
       });
 
+      el.rulesBtn.addEventListener("click", (e) => { e.stopPropagation(); openRulesModal(); });
+      el.closeRulesTopBtn.addEventListener("click", closeRulesModal);
+      el.closeRulesBtn.addEventListener("click", closeRulesModal);
+      el.rulesModal.addEventListener("click", (e) => {
+        if (e.target === el.rulesModal) closeRulesModal();
+      });
+
       el.resetBtn.addEventListener("click", (e) => { e.stopPropagation(); openResetModal(); });
       el.cancelResetBtn.addEventListener("click", closeResetModal);
       el.confirmResetBtn.addEventListener("click", confirmReset);
+      el.switchModeFromResetBtn.addEventListener("click", () => {
+        closeResetModal();
+        openSetupModal(true);
+      });
       el.resetModal.addEventListener("click", (e) => {
         if (e.target === el.resetModal) closeResetModal();
       });
+
+      el.pickModeSets.addEventListener("click", () => {
+        draftMode = "sets";
+        updateSetupUI();
+      });
+      el.pickModeFree.addEventListener("click", () => {
+        draftMode = "free";
+        updateSetupUI();
+      });
+      document.querySelectorAll(".bestof-btn[data-bestof]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          draftBestOf = Number(btn.getAttribute("data-bestof")) || 3;
+          updateSetupUI();
+        });
+      });
+      el.startMatchBtn.addEventListener("click", startMatchFromSetup);
+      el.closeSetupBtn.addEventListener("click", closeSetupModal);
+      el.openRulesFromSetupBtn.addEventListener("click", openRulesModal);
+      el.setupModal.addEventListener("click", (e) => {
+        if (e.target === el.setupModal && state.matchStarted) closeSetupModal();
+      });
+
+      el.nextSetBtn.addEventListener("click", () => advanceNextSet(false));
+      el.nextSetSwapBtn.addEventListener("click", () => advanceNextSet(true));
+      el.undoSetPointBtn.addEventListener("click", undoCompletedSetPoint);
+
+      el.rematchBtn.addEventListener("click", () => {
+        draftMode = state.gameMode;
+        draftBestOf = state.bestOf;
+        startMatchFromSetup();
+      });
+      el.newModeBtn.addEventListener("click", () => {
+        el.matchWinnerModal.classList.remove("open");
+        openSetupModal(true);
+      });
+      el.undoMatchPointBtn.addEventListener("click", undoCompletedSetPoint);
 
       // Eventos do cronômetro/timer no mini placar
       el.liveTimerBtn.addEventListener("click", (e) => {
@@ -1914,6 +3101,11 @@
 
       loadState();
       render();
+      if (state.matchFinished) {
+        openMatchWinnerModal();
+      } else if (!state.matchStarted && state.scores[0] === 0 && state.scores[1] === 0 && state.sets[0] === 0 && state.sets[1] === 0) {
+        openSetupModal(false);
+      }
     })();
   </script>
 
