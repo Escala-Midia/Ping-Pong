@@ -1758,6 +1758,280 @@
       margin-bottom: 10px;
     }
 
+    /* =====================================================================
+       SUPABASE (Conexão, Histórico na Nuvem e Script SQL)
+       ===================================================================== */
+    .ctrl-btn--sb { position: relative; }
+    .sb-btn-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.55);
+      border: 1px solid rgba(4, 12, 24, 0.9);
+      pointer-events: none;
+      transition: background-color 180ms ease, box-shadow 180ms ease;
+    }
+    .sb-btn-dot.is-connected {
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(var(--success-rgb), 0.9);
+    }
+    .sb-btn-dot.is-error {
+      background: var(--danger);
+      box-shadow: 0 0 8px rgba(248, 113, 113, 0.85);
+    }
+
+    .sb-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(4, 15, 31, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      text-align: left;
+    }
+    .sb-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .sb-status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      flex-shrink: 0;
+    }
+    .sb-status-bar[data-state="connected"] {
+      border-color: rgba(var(--success-rgb), 0.45);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .sb-status-bar[data-state="connected"] .sb-status-pill { color: #a7f3d0; }
+    .sb-status-bar[data-state="connected"] .sb-status-indicator {
+      background: var(--success);
+      box-shadow: 0 0 10px rgba(var(--success-rgb), 0.9);
+    }
+    .sb-status-bar[data-state="error"] {
+      border-color: rgba(248, 113, 113, 0.5);
+      background: rgba(239, 68, 68, 0.12);
+    }
+    .sb-status-bar[data-state="error"] .sb-status-pill { color: #fecaca; }
+    .sb-status-bar[data-state="error"] .sb-status-indicator { background: var(--danger); }
+    .sb-status-bar[data-state="loading"] .sb-status-pill { color: var(--accent-p1-soft); }
+    .sb-status-bar[data-state="loading"] .sb-status-indicator { background: var(--accent-p1); }
+
+    .sb-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 12px;
+    }
+    .sb-tab {
+      appearance: none;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 6px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .sb-tab.active {
+      background: rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+    }
+
+    .sb-panel { display: none; text-align: left; overflow-y: auto; max-height: 54dvh; padding-right: 2px; }
+    .sb-panel.active { display: block; }
+
+    .sb-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .sb-field label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+    .sb-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .sb-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(4, 15, 31, 0.76);
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+      transition: border-color 140ms ease;
+    }
+    .sb-input:focus { border-color: var(--accent-p1); }
+    .sb-input--pw { padding-right: 40px; }
+    .sb-eye-btn {
+      position: absolute;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sb-eye-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+    .sb-eye-btn svg { width: 16px; height: 16px; }
+
+    .sb-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sb-history-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sb-history-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .sb-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sb-match-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sb-match-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sb-match-names {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sb-match-score {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent-p1-soft);
+      white-space: nowrap;
+    }
+    .sb-match-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .sb-match-sets {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+    .sb-del-btn {
+      appearance: none;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fecaca;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sb-del-btn.is-confirming {
+      background: #dc2626;
+      border-color: #f87171;
+      color: #ffffff;
+    }
+    .sb-empty {
+      padding: 20px 12px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      border-radius: 12px;
+      background: rgba(4, 15, 31, 0.45);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+    }
+
+    .sb-sql-box {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(2, 8, 20, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.7rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .sb-feedback {
+      margin: 8px 0 0;
+      font-size: 0.76rem;
+      line-height: 1.38;
+      color: var(--ink-muted);
+      min-height: 16px;
+    }
+    .sb-feedback.is-error { color: #fecaca; }
+    .sb-feedback.is-ok { color: #a7f3d0; }
+
     /* Landscape / Desktop */
     @media (orientation: landscape) and (min-width: 600px), (min-width: 820px) {
       .table-arena {
@@ -2019,6 +2293,16 @@
             <line x1="9" y1="11" x2="14" y2="11" />
           </svg>
           <span class="ctrl-label">Regras</span>
+        </button>
+
+        <button type="button" class="ctrl-btn ctrl-btn--sb" id="supabaseBtn" aria-label="Banco de dados Supabase" title="Conectar ao Supabase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3" />
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+          </svg>
+          <span class="ctrl-label">Nuvem</span>
+          <span class="sb-btn-dot" id="supabaseBtnDot" aria-hidden="true"></span>
         </button>
 
         <span class="ctrl-sep" aria-hidden="true"></span>
@@ -2447,6 +2731,167 @@
     </div>
   </div>
 
+  <!-- Modal de Conexão com Supabase -->
+  <div class="modal-backdrop" id="supabaseModal" role="dialog" aria-modal="true" aria-labelledby="supabaseModalTitle">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header-row">
+        <h2 class="modal-title" id="supabaseModalTitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="12" cy="5" rx="9" ry="3" />
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+          </svg>
+          <span>Supabase</span>
+        </h2>
+        <button type="button" class="modal-close-icon" id="closeSupabaseBtn" aria-label="Fechar Supabase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sb-status-bar" id="sbStatusBar" data-state="disconnected">
+        <span class="sb-status-pill">
+          <span class="sb-status-indicator" aria-hidden="true"></span>
+          <span id="sbStatusText">Desconectado</span>
+        </span>
+        <span id="sbTableTag" style="font-size:0.7rem;color:var(--ink-muted);font-family:ui-monospace,monospace;">partidas_tenis_mesa</span>
+      </div>
+
+      <div class="sb-tabs" role="tablist">
+        <button type="button" class="sb-tab active" data-sb-tab="config" role="tab" aria-selected="true">Conexão</button>
+        <button type="button" class="sb-tab" data-sb-tab="history" role="tab" aria-selected="false">Histórico</button>
+        <button type="button" class="sb-tab" data-sb-tab="sql" role="tab" aria-selected="false">SQL</button>
+      </div>
+
+      <!-- Aba Conexão -->
+      <div class="sb-panel active" id="sbPanelConfig" role="tabpanel">
+        <div class="sb-field">
+          <label for="sbUrlInput">Project URL</label>
+          <input type="url" id="sbUrlInput" class="sb-input" placeholder="https://seu-projeto.supabase.co" autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div class="sb-field">
+          <label for="sbKeyInput">Anon / Public Key</label>
+          <div class="sb-input-wrap">
+            <input type="password" id="sbKeyInput" class="sb-input sb-input--pw" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." autocomplete="off" spellcheck="false" />
+            <button type="button" class="sb-eye-btn" id="sbToggleKeyBtn" aria-label="Mostrar ou ocultar chave" title="Mostrar/ocultar">
+              <svg id="sbEyeShow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg id="sbEyeHide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="sb-field">
+          <label for="sbRoomInput">Código da Mesa (mesmo código nos 2 aparelhos)</label>
+          <input type="text" id="sbRoomInput" class="sb-input" placeholder="mesa-principal" value="mesa-principal" maxlength="40" autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div class="vision-toggle-row" style="margin-bottom:6px;">
+          <label for="sbRealtimeToggle" style="cursor:pointer;font-size:0.78rem;">Sincronizar placar ao vivo em tempo real</label>
+          <input type="checkbox" id="sbRealtimeToggle" checked style="width:18px;height:18px;accent-color:#34d399;cursor:pointer;" />
+        </div>
+
+        <div class="vision-toggle-row" style="margin-bottom:8px;">
+          <label for="sbAutoSaveToggle" style="cursor:pointer;font-size:0.78rem;">Salvar partidas encerradas automaticamente</label>
+          <input type="checkbox" id="sbAutoSaveToggle" checked style="width:18px;height:18px;accent-color:#38bdf8;cursor:pointer;" />
+        </div>
+
+        <button type="button" class="modal-btn modal-btn--primary modal-btn--full" id="sbConnectBtn">Conectar e Testar</button>
+
+        <div class="sb-actions-grid">
+          <button type="button" class="modal-btn modal-btn--secondary" id="sbSaveMatchBtn" disabled>Salvar partida atual</button>
+          <button type="button" class="modal-btn" id="sbDisconnectBtn" disabled>Desconectar</button>
+        </div>
+
+        <p class="sb-feedback" id="sbFeedback">As credenciais ficam salvas apenas no seu dispositivo (localStorage).</p>
+      </div>
+
+      <!-- Aba Histórico -->
+      <div class="sb-panel" id="sbPanelHistory" role="tabpanel">
+        <div class="sb-history-toolbar">
+          <span class="sb-history-count" id="sbHistoryCount">0 partidas</span>
+          <button type="button" class="preset-btn" id="sbRefreshHistoryBtn" style="padding:6px 12px;">Atualizar</button>
+        </div>
+        <div class="sb-history-list" id="sbHistoryList">
+          <div class="sb-empty">Conecte ao Supabase na aba Conexão para visualizar o histórico na nuvem.</div>
+        </div>
+      </div>
+
+      <!-- Aba SQL -->
+      <div class="sb-panel" id="sbPanelSql" role="tabpanel">
+        <p class="modal-text" style="text-align:left;font-size:0.78rem;margin-bottom:8px;">
+          Cole este script no <strong>SQL Editor</strong> do seu projeto Supabase e clique em <strong>Run</strong> para criar a tabela com permissões RLS:
+        </p>
+        <pre class="sb-sql-box" id="sbSqlCode">create table if not exists public.partidas_tenis_mesa (
+  id uuid default gen_random_uuid() primary key,
+  created_at timestamptz default now() not null,
+  jogador_1 text not null,
+  jogador_2 text not null,
+  sets_1 integer not null default 0,
+  sets_2 integer not null default 0,
+  pontos_1 integer not null default 0,
+  pontos_2 integer not null default 0,
+  vencedor text,
+  modo_jogo text not null default 'sets',
+  melhor_de integer not null default 3,
+  finalizada boolean not null default false,
+  historico_sets jsonb not null default '[]'::jsonb
+);
+
+alter table public.partidas_tenis_mesa enable row level security;
+
+create policy "Leitura publica partidas"
+  on public.partidas_tenis_mesa for select using (true);
+
+create policy "Insercao publica partidas"
+  on public.partidas_tenis_mesa for insert with check (true);
+
+create policy "Exclusao publica partidas"
+  on public.partidas_tenis_mesa for delete using (true);
+
+create table if not exists public.placar_ao_vivo (
+  id text primary key default 'mesa-principal',
+  updated_at timestamptz default now() not null,
+  jogador_1 text not null default 'Jogador 1',
+  jogador_2 text not null default 'Jogador 2',
+  pontos_1 integer not null default 0,
+  pontos_2 integer not null default 0,
+  sets_1 integer not null default 0,
+  sets_2 integer not null default 0,
+  modo_jogo text not null default 'sets',
+  melhor_de integer not null default 3,
+  partida_iniciada boolean not null default false,
+  partida_finalizada boolean not null default false,
+  historico jsonb not null default '[]'::jsonb,
+  historico_sets jsonb not null default '[]'::jsonb,
+  origem text
+);
+
+alter table public.placar_ao_vivo enable row level security;
+
+create policy "Leitura ao vivo"
+  on public.placar_ao_vivo for select using (true);
+
+create policy "Gravacao ao vivo"
+  on public.placar_ao_vivo for insert with check (true);
+
+create policy "Atualizacao ao vivo"
+  on public.placar_ao_vivo for update using (true) with check (true);
+
+alter publication supabase_realtime add table public.placar_ao_vivo;</pre>
+        <button type="button" class="modal-btn modal-btn--primary modal-btn--full" id="sbCopySqlBtn">Copiar SQL</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Ícone único compartilhado + PWA -->
   <script>
     (function () {
@@ -2722,7 +3167,7 @@
         } catch (_) {}
       }
 
-      function saveState() {
+      function saveStateLocalOnly() {
         try {
           localStorage.setItem(
             STORAGE_KEY,
@@ -2742,6 +3187,13 @@
             })
           );
         } catch (_) {}
+      }
+
+      function saveState() {
+        saveStateLocalOnly();
+        if (window.SupabaseBridge && typeof window.SupabaseBridge.pushLiveState === "function") {
+          window.SupabaseBridge.pushLiveState();
+        }
       }
 
       function ensureAudio() {
@@ -3159,6 +3611,9 @@
           playPing("matchWin");
           vibrate([80, 50, 80, 50, 140]);
           saveState();
+          if (window.SupabaseBridge && typeof window.SupabaseBridge.onMatchFinished === "function") {
+            window.SupabaseBridge.onMatchFinished();
+          }
           // Breve respiro para ver o ponto final na mesa antes de abrir o modal
           finishModalTimer = setTimeout(() => {
             finishModalTimer = null;
@@ -3617,7 +4072,7 @@
       el.timerStartPauseBtn.addEventListener("click", toggleTimer);
       el.timerResetBtn.addEventListener("click", resetTimer);
 
-      // Ponte pública para integração com o módulo de Visão Computacional
+      // Ponte pública para integração com Visão Computacional e Supabase Realtime
       window.ScoreboardAPI = {
         addPoint: function (idx) {
           if (idx === 0 || idx === 1) addPoint(idx);
@@ -3630,6 +4085,68 @@
             matchStarted: state.matchStarted,
             matchFinished: state.matchFinished
           };
+        },
+        getFullMatchData: function () {
+          return {
+            names: state.names.slice(),
+            scores: state.scores.slice(),
+            sets: state.sets.slice(),
+            history: state.history.slice(-100),
+            setHistory: state.setHistory.map(function (s) {
+              return { num: s.num, scores: s.scores.slice(), winnerIdx: s.winnerIdx };
+            }),
+            gameMode: state.gameMode,
+            bestOf: state.bestOf,
+            matchStarted: state.matchStarted,
+            matchFinished: state.matchFinished
+          };
+        },
+        applyRemoteState: function (row) {
+          if (!row) return;
+          if (finishModalTimer) {
+            clearTimeout(finishModalTimer);
+            finishModalTimer = null;
+          }
+          state.names = [
+            String(row.jogador_1 || "Jogador 1").slice(0, 20),
+            String(row.jogador_2 || "Jogador 2").slice(0, 20)
+          ];
+          state.scores = [
+            Math.max(0, Number(row.pontos_1) || 0),
+            Math.max(0, Number(row.pontos_2) || 0)
+          ];
+          state.sets = [
+            Math.max(0, Number(row.sets_1) || 0),
+            Math.max(0, Number(row.sets_2) || 0)
+          ];
+          state.gameMode = row.modo_jogo === "free" ? "free" : "sets";
+          if (row.melhor_de === 3 || row.melhor_de === 5 || row.melhor_de === 7) {
+            state.bestOf = row.melhor_de;
+          }
+          state.history = Array.isArray(row.historico)
+            ? row.historico.filter(function (v) { return v === 0 || v === 1; })
+            : [];
+          state.setHistory = Array.isArray(row.historico_sets)
+            ? row.historico_sets.filter(function (item) { return item && Array.isArray(item.scores) && item.scores.length === 2; })
+            : [];
+          state.matchStarted = Boolean(row.partida_iniciada) ||
+            state.scores[0] > 0 || state.scores[1] > 0 ||
+            state.sets[0] > 0 || state.sets[1] > 0 ||
+            state.setHistory.length > 0;
+          state.matchFinished = Boolean(row.partida_finalizada);
+          state.pendingSetEnd = null;
+
+          if (state.matchStarted) {
+            closeSetupModal();
+          }
+          if (!state.matchFinished) {
+            el.matchWinnerModal.classList.remove("open");
+          }
+          render();
+          saveStateLocalOnly();
+        },
+        showToast: function (msg) {
+          showToast(msg);
         }
       };
 
@@ -4473,6 +4990,651 @@
       };
 
       bindUI();
+    })(window);
+  </script>
+  <!-- SDK oficial Supabase v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Módulo de Conexão e Realtime com Supabase -->
+  <script>
+    (function (global) {
+      "use strict";
+
+      const SB_STORAGE_KEY = "placar_tm_supabase_cfg_v2";
+      const TABLE_HISTORY = "partidas_tenis_mesa";
+      const TABLE_LIVE = "placar_ao_vivo";
+
+      const DEFAULT_URL = "https://jvhhrigvhlezhvealrid.supabase.co";
+      const DEFAULT_KEY = "sb_publishable_qHbG41wXazyM9wU29HCe-A_xahea-8T";
+      const DEFAULT_ROOM = "mesa-principal";
+
+      const DEVICE_ID = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+
+      let client = null;
+      let realtimeChannel = null;
+      let connected = false;
+      let liveReady = false;
+      let pushTimer = null;
+      let applyingRemote = false;
+      let confirmingDeleteId = null;
+
+      let cfg = {
+        url: DEFAULT_URL,
+        key: DEFAULT_KEY,
+        room: DEFAULT_ROOM,
+        realtime: true,
+        autoSave: true
+      };
+
+      const dom = {
+        btn: document.getElementById("supabaseBtn"),
+        btnDot: document.getElementById("supabaseBtnDot"),
+        modal: document.getElementById("supabaseModal"),
+        closeBtn: document.getElementById("closeSupabaseBtn"),
+        statusBar: document.getElementById("sbStatusBar"),
+        statusText: document.getElementById("sbStatusText"),
+        tableTag: document.getElementById("sbTableTag"),
+        urlInput: document.getElementById("sbUrlInput"),
+        keyInput: document.getElementById("sbKeyInput"),
+        roomInput: document.getElementById("sbRoomInput"),
+        realtimeToggle: document.getElementById("sbRealtimeToggle"),
+        toggleKeyBtn: document.getElementById("sbToggleKeyBtn"),
+        eyeShow: document.getElementById("sbEyeShow"),
+        eyeHide: document.getElementById("sbEyeHide"),
+        autoSaveToggle: document.getElementById("sbAutoSaveToggle"),
+        connectBtn: document.getElementById("sbConnectBtn"),
+        saveMatchBtn: document.getElementById("sbSaveMatchBtn"),
+        disconnectBtn: document.getElementById("sbDisconnectBtn"),
+        feedback: document.getElementById("sbFeedback"),
+        historyCount: document.getElementById("sbHistoryCount"),
+        refreshHistoryBtn: document.getElementById("sbRefreshHistoryBtn"),
+        historyList: document.getElementById("sbHistoryList"),
+        sqlCode: document.getElementById("sbSqlCode"),
+        copySqlBtn: document.getElementById("sbCopySqlBtn"),
+        tabs: document.querySelectorAll("[data-sb-tab]"),
+        panels: {
+          config: document.getElementById("sbPanelConfig"),
+          history: document.getElementById("sbPanelHistory"),
+          sql: document.getElementById("sbPanelSql")
+        }
+      };
+
+      if (!dom.modal || !dom.btn) return;
+
+      function cleanRoom(val) {
+        const cleaned = String(val || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "-");
+        return cleaned || DEFAULT_ROOM;
+      }
+
+      function normalizeUrl(val) {
+        return String(val || "")
+          .trim()
+          .replace(/\/rest\/v1\/?$/i, "")
+          .replace(/\/+$/, "");
+      }
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(SB_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.url === "string" && parsed.url.trim()) cfg.url = normalizeUrl(parsed.url);
+          if (typeof parsed.key === "string" && parsed.key.trim()) cfg.key = parsed.key.trim();
+          if (typeof parsed.room === "string" && parsed.room.trim()) cfg.room = cleanRoom(parsed.room);
+          if (typeof parsed.realtime === "boolean") cfg.realtime = parsed.realtime;
+          if (typeof parsed.autoSave === "boolean") cfg.autoSave = parsed.autoSave;
+        } catch (_) {}
+      }
+
+      function saveConfig() {
+        try {
+          localStorage.setItem(SB_STORAGE_KEY, JSON.stringify(cfg));
+        } catch (_) {}
+      }
+
+      function notify(msg) {
+        if (global.ScoreboardAPI && typeof global.ScoreboardAPI.showToast === "function") {
+          global.ScoreboardAPI.showToast(msg);
+        }
+      }
+
+      function setStatus(state, label, feedbackMsg, feedbackTone) {
+        dom.statusBar.dataset.state = state;
+        dom.statusText.textContent = label;
+        if (dom.tableTag) dom.tableTag.textContent = cfg.room;
+        dom.btnDot.classList.toggle("is-connected", state === "connected");
+        dom.btnDot.classList.toggle("is-error", state === "error");
+        dom.saveMatchBtn.disabled = state !== "connected";
+        dom.disconnectBtn.disabled = !cfg.url && !cfg.key && state !== "connected";
+        if (typeof feedbackMsg === "string") {
+          dom.feedback.textContent = feedbackMsg;
+          dom.feedback.classList.remove("is-error", "is-ok");
+          if (feedbackTone === "error") dom.feedback.classList.add("is-error");
+          if (feedbackTone === "ok") dom.feedback.classList.add("is-ok");
+        }
+      }
+
+      function switchTab(tabName) {
+        dom.tabs.forEach((t) => {
+          const active = t.getAttribute("data-sb-tab") === tabName;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        Object.keys(dom.panels).forEach((key) => {
+          if (dom.panels[key]) dom.panels[key].classList.toggle("active", key === tabName);
+        });
+        if (tabName === "history" && connected) fetchHistory();
+      }
+
+      function isValidUrl(url) {
+        return /^https:\/\/[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(url);
+      }
+
+      function stopRealtime() {
+        if (realtimeChannel && client) {
+          try { client.removeChannel(realtimeChannel); } catch (_) {}
+        }
+        realtimeChannel = null;
+        liveReady = false;
+      }
+
+      async function pullInitialLiveState() {
+        if (!client || !connected) return false;
+        const { data, error } = await client
+          .from(TABLE_LIVE)
+          .select("*")
+          .eq("id", cfg.room)
+          .maybeSingle();
+
+        if (error) {
+          if (error.code === "42P01" || (error.message && error.message.toLowerCase().includes("does not exist"))) {
+            liveReady = false;
+            setStatus(
+              "connected",
+              "Conectado (sem Realtime)",
+              "Histórico ativo. Para placar ao vivo, rode o SQL da tabela placar_ao_vivo na aba SQL.",
+              ""
+            );
+          }
+          return false;
+        }
+
+        liveReady = true;
+        if (data && global.ScoreboardAPI && typeof global.ScoreboardAPI.applyRemoteState === "function") {
+          applyingRemote = true;
+          try {
+            global.ScoreboardAPI.applyRemoteState(data);
+          } finally {
+            applyingRemote = false;
+          }
+        }
+        return true;
+      }
+
+      function startRealtimeSubscription() {
+        stopRealtime();
+        if (!client || !connected || !cfg.realtime) return;
+
+        liveReady = true;
+        realtimeChannel = client
+          .channel("placar-ao-vivo-" + cfg.room)
+          .on(
+            "postgres_changes",
+            {
+              event: "*",
+              schema: "public",
+              table: TABLE_LIVE,
+              filter: "id=eq." + cfg.room
+            },
+            function (payload) {
+              const row = payload && payload.new;
+              if (!row || row.origem === DEVICE_ID) return;
+              if (global.ScoreboardAPI && typeof global.ScoreboardAPI.applyRemoteState === "function") {
+                applyingRemote = true;
+                try {
+                  global.ScoreboardAPI.applyRemoteState(row);
+                } finally {
+                  applyingRemote = false;
+                }
+              }
+            }
+          )
+          .subscribe(function (status) {
+            if (status === "SUBSCRIBED") {
+              setStatus(
+                "connected",
+                "Ao vivo · " + cfg.room,
+                "Sincronização em tempo real ativa para a mesa " + cfg.room + ".",
+                "ok"
+              );
+            }
+          });
+      }
+
+      async function pushLiveStateNow() {
+        if (!connected || !client || !cfg.realtime || !liveReady || applyingRemote) return;
+        if (!global.ScoreboardAPI || typeof global.ScoreboardAPI.getFullMatchData !== "function") return;
+
+        const d = global.ScoreboardAPI.getFullMatchData();
+        const payload = {
+          id: cfg.room,
+          updated_at: new Date().toISOString(),
+          jogador_1: String(d.names[0] || "Jogador 1").slice(0, 40),
+          jogador_2: String(d.names[1] || "Jogador 2").slice(0, 40),
+          pontos_1: Number(d.scores[0]) || 0,
+          pontos_2: Number(d.scores[1]) || 0,
+          sets_1: Number(d.sets[0]) || 0,
+          sets_2: Number(d.sets[1]) || 0,
+          modo_jogo: d.gameMode === "free" ? "free" : "sets",
+          melhor_de: Number(d.bestOf) || 3,
+          partida_iniciada: Boolean(d.matchStarted),
+          partida_finalizada: Boolean(d.matchFinished),
+          historico: Array.isArray(d.history) ? d.history : [],
+          historico_sets: Array.isArray(d.setHistory) ? d.setHistory : [],
+          origem: DEVICE_ID
+        };
+
+        try {
+          const { error } = await client.from(TABLE_LIVE).upsert(payload, { onConflict: "id" });
+          if (error) {
+            if (error.code === "42P01" || (error.message && error.message.toLowerCase().includes("does not exist"))) {
+              liveReady = false;
+            }
+          }
+        } catch (_) {}
+      }
+
+      function scheduleLivePush() {
+        if (!connected || !cfg.realtime || !liveReady || applyingRemote) return;
+        if (pushTimer) clearTimeout(pushTimer);
+        pushTimer = setTimeout(() => {
+          pushTimer = null;
+          pushLiveStateNow();
+        }, 80);
+      }
+
+      async function connectAndTest(url, key, room, silent) {
+        const cleanUrl = normalizeUrl(url);
+        const cleanKey = (key || "").trim();
+        const roomId = cleanRoom(room);
+
+        if (!cleanUrl || !cleanKey) {
+          setStatus("disconnected", "Desconectado", "Informe a Project URL e a Anon/Publishable Key do Supabase.", "error");
+          return false;
+        }
+        if (!isValidUrl(cleanUrl)) {
+          setStatus("error", "URL inválida", "A URL deve começar com https:// (ex: https://xyz.supabase.co).", "error");
+          return false;
+        }
+        if (!global.supabase || typeof global.supabase.createClient !== "function") {
+          setStatus("error", "SDK indisponível", "Não foi possível carregar o Supabase JS. Verifique sua conexão.", "error");
+          return false;
+        }
+
+        stopRealtime();
+        setStatus("loading", "Conectando...", "Conectando ao Supabase...", "");
+        dom.connectBtn.disabled = true;
+
+        try {
+          const testClient = global.supabase.createClient(cleanUrl, cleanKey, {
+            auth: { persistSession: false, autoRefreshToken: false }
+          });
+
+          const { error } = await testClient
+            .from(TABLE_HISTORY)
+            .select("id", { count: "exact", head: true });
+
+          if (error) {
+            connected = false;
+            client = null;
+            const hint =
+              error.code === "42P01" || (error.message && error.message.toLowerCase().includes("does not exist"))
+                ? "Tabela não encontrada. Execute o script da aba SQL no Supabase."
+                : "Erro: " + (error.message || "verifique URL, chave e políticas RLS.");
+            setStatus("error", "Erro na tabela", hint, "error");
+            return false;
+          }
+
+          client = testClient;
+          connected = true;
+          cfg.url = cleanUrl;
+          cfg.key = cleanKey;
+          cfg.room = roomId;
+          cfg.realtime = Boolean(dom.realtimeToggle.checked);
+          cfg.autoSave = Boolean(dom.autoSaveToggle.checked);
+          dom.urlInput.value = cleanUrl;
+          dom.roomInput.value = roomId;
+          saveConfig();
+
+          setStatus("connected", "Conectado", "Conexão estabelecida com o Supabase.", "ok");
+
+          if (cfg.realtime) {
+            const okLive = await pullInitialLiveState();
+            if (okLive) {
+              startRealtimeSubscription();
+            }
+          }
+
+          if (!silent) notify("Supabase conectado!");
+          return true;
+        } catch (err) {
+          connected = false;
+          client = null;
+          setStatus(
+            "error",
+            "Falha de conexão",
+            "Não foi possível conectar: " + (err && err.message ? err.message : "erro de rede."),
+            "error"
+          );
+          return false;
+        } finally {
+          dom.connectBtn.disabled = false;
+        }
+      }
+
+      function disconnect() {
+        stopRealtime();
+        client = null;
+        connected = false;
+        cfg.url = "";
+        cfg.key = "";
+        saveConfig();
+        dom.urlInput.value = "";
+        dom.keyInput.value = "";
+        dom.historyList.innerHTML =
+          '<div class="sb-empty">Conecte ao Supabase na aba Conexão para visualizar o histórico na nuvem.</div>';
+        dom.historyCount.textContent = "0 partidas";
+        setStatus("disconnected", "Desconectado", "Credenciais removidas deste dispositivo.", "");
+        notify("Supabase desconectado");
+      }
+
+      function buildMatchPayload(data) {
+        let winner = null;
+        if (data.matchFinished || data.sets[0] !== data.sets[1]) {
+          winner = data.sets[0] > data.sets[1] ? data.names[0] : data.names[1];
+        }
+        return {
+          jogador_1: String(data.names[0] || "Jogador 1").slice(0, 40),
+          jogador_2: String(data.names[1] || "Jogador 2").slice(0, 40),
+          sets_1: Number(data.sets[0]) || 0,
+          sets_2: Number(data.sets[1]) || 0,
+          pontos_1: Number(data.scores[0]) || 0,
+          pontos_2: Number(data.scores[1]) || 0,
+          vencedor: winner,
+          modo_jogo: data.gameMode === "free" ? "free" : "sets",
+          melhor_de: Number(data.bestOf) || 3,
+          finalizada: Boolean(data.matchFinished),
+          historico_sets: Array.isArray(data.setHistory) ? data.setHistory : []
+        };
+      }
+
+      async function saveCurrentMatch(silent) {
+        if (!connected || !client) {
+          if (!silent) notify("Conecte ao Supabase primeiro");
+          return false;
+        }
+        if (!global.ScoreboardAPI || typeof global.ScoreboardAPI.getFullMatchData !== "function") {
+          return false;
+        }
+
+        const data = global.ScoreboardAPI.getFullMatchData();
+        const payload = buildMatchPayload(data);
+
+        dom.saveMatchBtn.disabled = true;
+        try {
+          const { error } = await client.from(TABLE_HISTORY).insert([payload]);
+          if (error) {
+            setStatus("error", "Erro ao salvar", "Falha ao gravar partida: " + error.message, "error");
+            if (!silent) notify("Erro ao salvar no Supabase");
+            return false;
+          }
+          setStatus(
+            "connected",
+            cfg.realtime && liveReady ? "Ao vivo · " + cfg.room : "Conectado",
+            "Partida salva no histórico da nuvem.",
+            "ok"
+          );
+          notify("Partida salva no Supabase!");
+          if (dom.panels.history.classList.contains("active")) fetchHistory();
+          return true;
+        } catch (err) {
+          setStatus(
+            "error",
+            "Erro de rede",
+            "Falha ao enviar dados: " + (err && err.message ? err.message : "sem conexão."),
+            "error"
+          );
+          if (!silent) notify("Falha ao salvar partida");
+          return false;
+        } finally {
+          dom.saveMatchBtn.disabled = !connected;
+        }
+      }
+
+      function formatDateBR(iso) {
+        try {
+          const d = new Date(iso);
+          return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "2-digit" }) +
+            " " +
+            d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      async function fetchHistory() {
+        if (!connected || !client) {
+          dom.historyList.innerHTML =
+            '<div class="sb-empty">Conecte ao Supabase na aba Conexão para visualizar o histórico na nuvem.</div>';
+          dom.historyCount.textContent = "0 partidas";
+          return;
+        }
+
+        dom.refreshHistoryBtn.disabled = true;
+        dom.historyList.innerHTML = '<div class="sb-empty">Carregando partidas...</div>';
+
+        try {
+          const { data, error } = await client
+            .from(TABLE_HISTORY)
+            .select("*")
+            .order("created_at", { ascending: false })
+            .limit(30);
+
+          if (error) {
+            dom.historyList.innerHTML =
+              '<div class="sb-empty">Erro ao carregar histórico: ' + escapeHtml(error.message) + "</div>";
+            return;
+          }
+
+          if (!data || data.length === 0) {
+            dom.historyCount.textContent = "0 partidas";
+            dom.historyList.innerHTML =
+              '<div class="sb-empty">Nenhuma partida salva ainda. Encerre uma partida ou toque em "Salvar partida atual".</div>';
+            return;
+          }
+
+          dom.historyCount.textContent = data.length + (data.length === 1 ? " partida" : " partidas");
+          dom.historyList.innerHTML = "";
+
+          data.forEach((row) => {
+            const card = document.createElement("div");
+            card.className = "sb-match-card";
+
+            const modeLabel = row.modo_jogo === "free" ? "1 Set (11)" : "MD" + (row.melhor_de || 3);
+            const statusTag = row.finalizada ? "Finalizada" : "Em andamento";
+            const setsText = Array.isArray(row.historico_sets) && row.historico_sets.length > 0
+              ? row.historico_sets
+                  .map((s) => (s && Array.isArray(s.scores) ? s.scores[0] + "×" + s.scores[1] : ""))
+                  .filter(Boolean)
+                  .join(" · ")
+              : "Set atual: " + (row.pontos_1 || 0) + "×" + (row.pontos_2 || 0);
+
+            card.innerHTML =
+              '<div class="sb-match-top">' +
+                '<span class="sb-match-names">' + escapeHtml(row.jogador_1) + " vs " + escapeHtml(row.jogador_2) + "</span>" +
+                '<span class="sb-match-score">' + (row.sets_1 || 0) + " × " + (row.sets_2 || 0) + "</span>" +
+              "</div>" +
+              '<div class="sb-match-sets">' + escapeHtml(setsText) + "</div>" +
+              '<div class="sb-match-meta">' +
+                "<span>" + escapeHtml(modeLabel + " · " + statusTag + " · " + formatDateBR(row.created_at)) + "</span>" +
+                '<button type="button" class="sb-del-btn" data-del-id="' + escapeHtml(row.id) + '">Excluir</button>' +
+              "</div>";
+
+            const delBtn = card.querySelector("[data-del-id]");
+            delBtn.addEventListener("click", () => handleDeleteClick(delBtn, row.id));
+            dom.historyList.appendChild(card);
+          });
+        } catch (err) {
+          dom.historyList.innerHTML =
+            '<div class="sb-empty">Falha de rede ao buscar histórico.</div>';
+        } finally {
+          dom.refreshHistoryBtn.disabled = false;
+        }
+      }
+
+      async function handleDeleteClick(btn, id) {
+        if (confirmingDeleteId !== id) {
+          confirmingDeleteId = id;
+          btn.classList.add("is-confirming");
+          btn.textContent = "Confirmar?";
+          setTimeout(() => {
+            if (confirmingDeleteId === id) {
+              confirmingDeleteId = null;
+              if (btn.isConnected) {
+                btn.classList.remove("is-confirming");
+                btn.textContent = "Excluir";
+              }
+            }
+          }, 3000);
+          return;
+        }
+
+        confirmingDeleteId = null;
+        btn.disabled = true;
+        try {
+          const { error } = await client.from(TABLE_HISTORY).delete().eq("id", id);
+          if (error) {
+            notify("Erro ao excluir partida");
+            btn.disabled = false;
+            return;
+          }
+          notify("Partida excluída");
+          fetchHistory();
+        } catch (_) {
+          notify("Falha ao excluir partida");
+          btn.disabled = false;
+        }
+      }
+
+      function copySql() {
+        const text = dom.sqlCode.textContent;
+        const done = () => {
+          dom.copySqlBtn.textContent = "SQL copiado!";
+          notify("Script SQL copiado");
+          setTimeout(() => { dom.copySqlBtn.textContent = "Copiar SQL"; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          done();
+        } catch (_) {
+          notify("Selecione e copie o SQL manualmente");
+        }
+      }
+
+      // Bindings
+      dom.btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dom.modal.classList.add("open");
+      });
+      dom.closeBtn.addEventListener("click", () => dom.modal.classList.remove("open"));
+      dom.modal.addEventListener("click", (e) => {
+        if (e.target === dom.modal) dom.modal.classList.remove("open");
+      });
+
+      dom.tabs.forEach((tab) => {
+        tab.addEventListener("click", () => switchTab(tab.getAttribute("data-sb-tab")));
+      });
+
+      dom.toggleKeyBtn.addEventListener("click", () => {
+        const isPw = dom.keyInput.type === "password";
+        dom.keyInput.type = isPw ? "text" : "password";
+        dom.eyeShow.style.display = isPw ? "none" : "block";
+        dom.eyeHide.style.display = isPw ? "block" : "none";
+      });
+
+      dom.autoSaveToggle.addEventListener("change", () => {
+        cfg.autoSave = Boolean(dom.autoSaveToggle.checked);
+        saveConfig();
+      });
+
+      dom.realtimeToggle.addEventListener("change", () => {
+        cfg.realtime = Boolean(dom.realtimeToggle.checked);
+        saveConfig();
+        if (connected) {
+          if (cfg.realtime) {
+            pullInitialLiveState().then((ok) => { if (ok) startRealtimeSubscription(); });
+          } else {
+            stopRealtime();
+            setStatus("connected", "Conectado", "Sincronização ao vivo pausada.", "ok");
+          }
+        }
+      });
+
+      dom.connectBtn.addEventListener("click", () => {
+        connectAndTest(dom.urlInput.value, dom.keyInput.value, dom.roomInput.value, false);
+      });
+      dom.saveMatchBtn.addEventListener("click", () => saveCurrentMatch(false));
+      dom.disconnectBtn.addEventListener("click", disconnect);
+      dom.refreshHistoryBtn.addEventListener("click", fetchHistory);
+      dom.copySqlBtn.addEventListener("click", copySql);
+
+      // Ponte pública para o placar
+      global.SupabaseBridge = {
+        onMatchFinished: function () {
+          if (connected && cfg.autoSave) saveCurrentMatch(true);
+        },
+        pushLiveState: function () {
+          scheduleLivePush();
+        },
+        isConnected: function () { return connected; }
+      };
+
+      // Inicialização automática com as credenciais já configuradas
+      loadConfig();
+      dom.urlInput.value = cfg.url;
+      dom.keyInput.value = cfg.key;
+      dom.roomInput.value = cfg.room;
+      dom.realtimeToggle.checked = cfg.realtime;
+      dom.autoSaveToggle.checked = cfg.autoSave;
+
+      if (cfg.url && cfg.key) {
+        connectAndTest(cfg.url, cfg.key, cfg.room, true);
+      } else {
+        setStatus("disconnected", "Desconectado", "As credenciais ficam salvas apenas no seu dispositivo (localStorage).", "");
+      }
     })(window);
   </script>
 </body>
